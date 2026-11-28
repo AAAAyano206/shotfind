@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shotfind"
+version = "0.1.0"
+description = "截图搜字：用 macOS Vision 把截图里的文字变成可搜的索引 🔍"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["screenshot", "ocr", "vision", "search", "cli", "macos"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+]
+dependencies = []
+
+[project.optional-dependencies]
+ocr = ["pyobjc-framework-Vision>=9.0"]
+dev = ["pytest>=8", "pillow>=10"]
+
+[project.scripts]
+shotfind = "shotfind.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/shotfind"
+Repository = "https://github.com/AAAAyano206/shotfind"
+Issues = "https://github.com/AAAAyano206/shotfind/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shotfind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
