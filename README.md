@@ -1,5 +1,8 @@
 # shotfind 🔍
 
+
+[![test](https://github.com/AAAAyano206/shotfind/actions/workflows/test.yml/badge.svg)](https://github.com/AAAAyano206/shotfind/actions/workflows/test.yml)
+[![release](https://github.com/AAAAyano206/shotfind/actions/workflows/release.yml/badge.svg)](https://github.com/AAAAyano206/shotfind/actions/workflows/release.yml)
 截了图，过两天想找里面那句话——只记得「发票」或者「KeyError」？shotfind 用 macOS 自带的 Vision 框架把截图里的文字认出来，存进一个能搜的本地索引。
 
 ```
@@ -20,6 +23,14 @@ $ shotfind search KeyError --since 7d
 - **组合查询**：`--since 7d` / `--since 2026-11-01` / `--before` / `--dir` 一起用。
 - **没装 OCR 也能用**：只索引文件名；装 OCR 额外依赖后自动开始认字。
 - 纯标准库（OCR 部分是可选的 `pyobjc-framework-Vision`）。
+
+## 用法
+
+```bash
+shotfind scan ~/Pictures --since 7d   # 建/更新索引
+shotfind search 发票 --since 30d      # 按内容找截图
+shotfind stats                        # 索引状态
+```
 
 ## 安装
 
